@@ -1,0 +1,72 @@
+﻿@model List<GetProductVM>
+@{
+    int count = 0;
+}
+    <!-- partial -->
+    <div class="main-panel">
+        <div class="content-wrapper">
+            <div class="page-header">
+                <h3 class="page-title"> Product Tables </h3>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Tables</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Product tables</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="row">
+                <div class="col-lg-12 grid-margin stretch-card">
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="card-title">Product Table</h4>
+                            <div class="table-responsive">
+                                <a class="btn btn-success" asp-action="Create">Create product</a>
+                                <br />
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th> No </th>
+                                            <th> Product image </th>
+                                            <th> Name </th>
+                                            <th> Price </th>
+                                            <th> Category </th>
+                                            <th> Settings </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model is not null)
+                                        {
+                                            @foreach (GetProductVM product in Model)
+                                            {
+                                                count++;
+                                                <tr>
+                                                    <td>
+                                                        @count
+                                                    </td>
+                                                    <td class="py-1">
+                                                        <img src="~/admin/images/faces-clipart/@product.Image" alt="@product.Alternative" />
+                                                    </td>
+                                                    <td> @product.Name </td>
+                                                    <td> @product.Price </td>
+                                                    <td> @product.CategoryName </td>
+                                                    <td>
+                                                        <a class="btn btn-danger" asp-action="Delete" asp-route-id="@product.Id">-</a>
+                                                        <a class="btn btn-warning" asp-action="Update" asp-route-id="@product.Id">+</a>
+                                                        <a class="btn btn-primary" asp-action="Details" asp-route-id="@product.Id">i</a>
+                                                    </td>
+                                                </tr>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <span>Products do not exist</span>
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- content-wrapper ends -->
